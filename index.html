@@ -378,19 +378,33 @@
     display:flex;align-items:center;justify-content:center;
   }
   .pcard{
-    position:absolute;width:132px;height:172px;border-radius:10px;
+    position:absolute;width:132px;height:172px;cursor:pointer;
+    will-change:transform;perspective:700px;
+  }
+  .pinner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;}
+  .pface{
+    position:absolute;inset:0;border-radius:10px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
     background:#fdfcf8;border:2px solid var(--ink);
     box-shadow:4px 4px 0 rgba(23,22,15,.18);
     display:flex;flex-direction:column;align-items:center;gap:8px;
-    padding:14px 10px 10px;cursor:pointer;
-    will-change:transform;
+    padding:14px 10px 10px;
   }
-  .pcard canvas{
+  .pface.back{
+    transform:rotateY(180deg);
+    justify-content:center;gap:12px;padding:14px;background:var(--tint);
+  }
+  .pface.back .bhex{font-size:30px;line-height:1;}
+  .pface.back .btxt{
+    font-family:var(--font-m);font-size:10px;line-height:2.1;
+    letter-spacing:.03em;text-align:center;color:var(--ink);white-space:pre-line;
+  }
+  .pface canvas{
     width:88px;height:88px;image-rendering:pixelated;
     background:var(--tint);border-radius:6px;
   }
-  .pcard .pname{font-family:var(--font-m);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
-  .pcard .pno{font-family:var(--font-dot);font-size:13px;color:var(--accent);}
+  .pface .pname{font-family:var(--font-m);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
+  .pface .pno{font-family:var(--font-dot);font-size:13px;color:var(--accent);}
   .deckstat .num{color:var(--accent);}
 
   /* ============ ISO MAZE ============ */
@@ -576,7 +590,7 @@
     <div class="cell" data-go="#contact">CONTACT</div>
   </div>
   <div class="strip s5 rv">
-    <div class="cell icell" id="navLinkedin" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></div>
+    <div class="cell icell" id="navLinkedin" title="LinkedIn" onclick="window.open('https://www.linkedin.com/feed/','_blank')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></div>
     <div class="cell icell" onclick="location.href='mailto:gaoao2300@gmail.com'" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
     <div class="cell langcell mono" id="langToggle" style="font-size:12.5px;letter-spacing:.1em;">
       <span><span id="langZh" class="on">中</span> / <span id="langEn">EN</span></span>
@@ -730,13 +744,13 @@
 
   <!-- ROW F2: pixel card collection -->
   <div class="cell deckcell s7 rv">
-    <span class="lbl" data-i="deckhead">Cards Collected · 每件事换一张卡</span>
+    <span class="lbl" data-i="deckhead">Cards Collected · 兴趣面板</span>
     <div class="deck" id="deck"></div>
   </div>
   <div class="cell cell--tint stat deckstat s5 rv">
     <span class="lbl" data-i="deckinfo">收集进度</span>
-    <p style="margin-top:16px;font-size:15px;line-height:1.8;color:#565243;" data-i="deckdesc">每做完一件想做的事，就给自己铸一张像素卡。悬停卡堆可以展开看。</p>
-    <div class="num" style="font-size:clamp(40px,3.6vw,54px);">4/5</div>
+    <p style="margin-top:16px;font-size:15px;line-height:1.8;color:#565243;" data-i="deckdesc">每个爱好铸一张像素牌。悬停展开，点击翻面，算卦那张每次翻都不一样。</p>
+    <div class="num" style="font-size:clamp(40px,3.6vw,54px);">6/∞</div>
   </div>
 
   <!-- ROW G: shots + pong -->
@@ -805,10 +819,13 @@
   <div class="cell todos s3 rv">
     <span class="lbl" data-i="todoshead">今年想做完</span>
     <ul>
-      <li class="done"><span class="box"></span><span data-i="t1">改装一把 Alice 配列键盘</span></li>
-      <li><span class="box"></span><span data-i="t2">读完《哥德尔、艾舍尔、巴赫》</span></li>
-      <li><span class="box"></span><span data-i="t3">去读个 HCI 硕士</span></li>
-      <li><span class="box"></span><span data-i="t4">学会花切</span></li>
+      <li><span class="box"></span><span data-i="t1">创业</span></li>
+      <li><span class="box"></span><span data-i="t2">做自媒体</span></li>
+      <li><span class="box"></span><span data-i="t3">找到一份全职工作</span></li>
+      <li><span class="box"></span><span data-i="t4">学会大六壬</span></li>
+      <li><span class="box"></span><span data-i="t5">内丹入门</span></li>
+      <li><span class="box"></span><span data-i="t6">爬第五座雪山</span></li>
+      <li><span class="box"></span><span data-i="t7">滑雪练成前空翻和后空翻</span></li>
     </ul>
   </div>
   <div class="cell cell--flush s6 rv">
@@ -841,7 +858,7 @@
   <!-- ROW M: footer -->
   <div class="footgrid s12 rv">
     <div class="socol">
-      <div class="cell icell" id="footLinkedin" title="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></div>
+      <div class="cell icell" id="footLinkedin" title="LinkedIn" onclick="window.open('https://www.linkedin.com/feed/','_blank')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></div>
       <div class="cell icell" onclick="location.href='mailto:gaoao2300@gmail.com'" title="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
       <div class="cell icell" onclick="window.open('https://github.com/Akw0od','_blank')" title="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></div>
     </div>
@@ -892,9 +909,9 @@ const I18N = {
     s2:'冷启动 48 条真实路径，去向画上地球',
     s3:'AI 来访者对练 + 会谈反馈，进临床教学流程',
     s4:'AI Case Manager 上线，匹配流程重做',
-    deckhead:'Cards Collected · 每件事换一张卡',
+    deckhead:'Cards Collected · 兴趣面板',
     deckinfo:'收集进度',
-    deckdesc:'每做完一件想做的事，就给自己铸一张像素卡。悬停卡堆可以展开看。',
+    deckdesc:'每个爱好铸一张像素牌。悬停展开，点击翻面，算卦那张每次翻都不一样。',
     mazehead:'The Maze · 每个项目都是这么走出来的',
     fmlabel:'自制八比特电台',
     now1t:'正在做', now1d:'一门 AI 交互设计课',
@@ -905,7 +922,7 @@ const I18N = {
     likeshead:'最近沉迷',
     l1:'攻壳机动队', l2:'正在学日语', l3:'乐高机械组', l4:'攀岩', l5:'克莱因蓝',
     todoshead:'今年想做完',
-    t1:'改装一把 Alice 配列键盘', t2:'读完《哥德尔、艾舍尔、巴赫》', t3:'去读个 HCI 硕士', t4:'学会花切',
+    t1:'创业', t2:'做自媒体', t3:'找到一份全职工作', t4:'学会大六壬', t5:'内丹入门', t6:'爬第五座雪山', t7:'滑雪练成前空翻和后空翻',
     c1:'[ 恢复上下文 ]', c2:'我们聊到', c3:'哪儿了..',
     c4:'随时可以找我聊，聊《攻壳机动队》的赛博哲学，或者聊你的下一个项目。邮箱在这：',
     oldsite:'2024 旧站',
@@ -937,7 +954,7 @@ const I18N = {
     s4:'AI Case Manager launched, matching flow rebuilt',
     deckhead:'Cards Collected',
     deckinfo:'Progress',
-    deckdesc:'Every finished goal mints a pixel card. Hover the deck to fan it out.',
+    deckdesc:'Every hobby mints a pixel card. Hover to fan out, click to flip. The DIVINE card rerolls a hexagram every flip.',
     mazehead:'The Maze · how every project actually goes',
     fmlabel:'Homemade 8-bit radio',
     now1t:'Building', now1d:'A course on AI interaction design',
@@ -948,7 +965,7 @@ const I18N = {
     likeshead:'Current Obsessions',
     l1:'Ghost in the Shell', l2:'Learning Japanese', l3:'LEGO Technic', l4:'Bouldering', l5:'Klein Blue',
     todoshead:'This Year',
-    t1:'Mod an Alice-layout keyboard', t2:'Finish Gödel, Escher, Bach', t3:'Apply for an HCI master', t4:'Learn cardistry',
+    t1:'Start a company', t2:'Build a media channel', t3:'Land a full-time role', t4:'Master Da Liu Ren divination', t5:'Begin neidan practice', t6:'Climb a fifth snow mountain', t7:'Land front & back flips on skis',
     c1:'[ Restoring context ]', c2:'Where were ', c3:'we..',
     c4:"Always up for a chat: Ghost in the Shell's cyber-philosophy, or your next project. Mail me:",
     oldsite:'2024 Site',
@@ -1338,46 +1355,58 @@ gsap.to('#stars span', {
   stagger:{ each:.22, repeat:-1, yoyo:true },
 });
 
-/* ============ PIXEL CARD DECK (code-drawn sprites) ============ */
+/* ============ PIXEL CARD DECK: interests, click to flip ============ */
 const PX = { K:'#17160f', B:'#1f3fd8', L:'#7b90f2', W:'#fdfcf8' };
 const SPRITES = {
-  keyboard: [
-    '................','................','.KKKKKKKKKKKKK..','.KWWWWWWWWWWWK..',
-    '.KWBWBWBWBWBWK..','.KWWWWWWWWWWWK..','.KWBWBWBWBWBWK..','.KWWWWWWWWWWWK..',
-    '.KWWBBBBBBBWWK..','.KWWWWWWWWWWWK..','.KKKKKKKKKKKKK..','................',
+  ski: [
+    '................','.......KK.......','......KWWK......','.....KWWWWK.....',
+    '....KWWWWWWK....','...KWWKWWWWWK...','..KWWWWWKWWWWK..','.KWWWWWWWWWWWWK.',
+    '.KKKKKKKKKKKKKK.','................','..BBBBBBBBBBBB..','....K......K....',
     '................','................','................','................'],
-  lego: [
-    '................','...KK.....KK....','..KBBK...KBBK...','..KBBKKKKKBBK...',
-    '..KBBBBBBBBBK...','..KBBBBBBBBBK...','..KLBBBBBBBLK...','..KBBBBBBBBBK...',
-    '..KBBBBBBBBBK...','..KKKKKKKKKKK...','................','................',
+  iron: [
+    '................','................','................','..KK........KK..',
+    '..KBK......KBK..','..KBBKKKKKKBBK..','..KBBBBBBBBBBK..','..KBBKKKKKKBBK..',
+    '..KBK......KBK..','..KK........KK..','................','................',
     '................','................','................','................'],
-  boulder: [
-    '................','.......K........','......KBK.......','.....KBBBK......',
-    '....KBBWBBK.....','...KBBWWBBBK....','..KBBBWBBBBK....','.KBBBBBBBBBBK...',
-    '.KBBBBBBBBBBBK..','.KKKKKKKKKKKKK..','................','................',
+  dao: [
+    '................','.....KKKKK......','...KKWWWKKKK....','..KWWWWWKKKKK...',
+    '..KWWKWWKKKKK...','.KWWWWWWKKKKKK..','.KWWWWWWKKKKKK..','.KWWWWWWKKWKKK..',
+    '..KWWWWWKKKKK...','..KWWWWWKKKKK...','...KKWWWKKKK....','.....KKKKK......',
     '................','................','................','................'],
-  torii: [
-    '................','.KKKKKKKKKKKKK..','..KBBBBBBBBBK...','....KKKKKKK.....',
-    '...KBBBBBBBK....','....KK...KK.....','....BB...BB.....','....BB...BB.....',
-    '....BB...BB.....','....BB...BB.....','...KKKK.KKKK....','................',
+  divine: [
+    '................','.....BBBBBB.....','...BBBBBBBBBB...','..BBBBBBBBBBBB..',
+    '..BBBKKKKKKBBB..','.BBBBK....KBBBB.','.BBBBK....KBBBB.','.BBBBK....KBBBB.',
+    '..BBBKKKKKKBBB..','..BBBBBBBBBBBB..','...BBBBBBBBBB...','.....BBBBBB.....',
     '................','................','................','................'],
-  star: [
-    '................','.......B........','......BBB.......','......BBB.......',
-    '.BBBBBBBBBBBBB..','..BBBBBBBBBBB...','....BBBBBBB.....','.....BBBBB......',
-    '....BBB.BBB.....','...BB.....BB....','................','................',
+  web: [
+    '................','.KKKKKKKKKKKKKK.','.KBBKBKBKKKKKKK.','.KKKKKKKKKKKKKK.',
+    '.KWWWWWWWWWWWWK.','.KWBBBBBBWWWWWK.','.KWWWWWWWWWWWWK.','.KWBBBWWBBBWWWK.',
+    '.KWBBBWWBBBWWWK.','.KWWWWWWWWWWWWK.','.KKKKKKKKKKKKKK.','................',
+    '................','................','................','................'],
+  ai: [
+    '................','...K..K..K..K...','..KKKKKKKKKKKK..','..KBBBBBBBBBBK..',
+    '..KBWWBBBBWWBK..','..KBBBBBBBBBBK..','..KBBKKKKKKBBK..','..KBBBBBBBBBBK..',
+    '..KKKKKKKKKKKK..','...K..K..K..K...','................','................',
     '................','................','................','................'],
 };
+const HEXAGRAMS = ['☰ 乾为天','☷ 坤为地','☳ 震为雷','☴ 巽为风','☵ 坎为水','☲ 离为火','☶ 艮为山','☱ 兑为泽'];
+const OMENS = ['宜 ship，忌拖延','宜重构，忌周五上线','宜早睡，忌 debug 到三点','大吉 · 今日 CI 必过','小凶 · 记得先备份','宜冥想，忌刷手机','中吉 · 适合开新坑'];
 const CARDS = [
-  ['keyboard','Alice Keyboard','01'],
-  ['lego','Lego Technic','02'],
-  ['boulder','Boulder V3','03'],
-  ['torii','日本語 N4','04'],
-  ['star','???','05'],
+  ['ski',    'SKI FLIPS', '01', '前空翻 ▓▓▓░░\n后空翻 ▓▓░░░\n摔跤 ▓▓▓▓▓'],
+  ['iron',   'IRON',      '02', '卧推 PR 缓涨中\n借口库存已清零'],
+  ['dao',    'NEIDAN',    '03', '内丹 · 筑基期\n大六壬 · 排课中'],
+  ['divine', 'DIVINE',    '04', null],
+  ['web',    'WEB SHIP',  '05', '11 个站在线\n最新一站：\n你正在看的这个'],
+  ['ai',     'AI PILOT',  '06', 'token 已烧\n1,048,576++\n僚机 ×2 在岗'],
 ];
 const deck = document.getElementById('deck');
-const pcards = CARDS.map(([key, name, no], i) => {
+const pcards = CARDS.map(([key, name, no, back], i) => {
   const el = document.createElement('div');
   el.className = 'pcard';
+  const inner = document.createElement('div');
+  inner.className = 'pinner';
+  const front = document.createElement('div');
+  front.className = 'pface';
   const cv2 = document.createElement('canvas');
   cv2.width = cv2.height = 16;
   const c2 = cv2.getContext('2d');
@@ -1387,27 +1416,46 @@ const pcards = CARDS.map(([key, name, no], i) => {
   const label = document.createElement('span');
   label.className = 'pname'; label.textContent = name;
   const num = document.createElement('span');
-  num.className = 'pno'; num.textContent = no + '/05';
-  el.append(cv2, label, num);
-  if (key === 'star'){ el.style.filter = 'grayscale(1)'; el.style.opacity = .55; }
+  num.className = 'pno'; num.textContent = no + '/06';
+  front.append(cv2, label, num);
+  const backFace = document.createElement('div');
+  backFace.className = 'pface back';
+  const bhex = document.createElement('span');
+  bhex.className = 'bhex';
+  const btxt = document.createElement('span');
+  btxt.className = 'btxt';
+  if (key === 'divine'){ bhex.textContent = '☰'; btxt.textContent = '点我起一卦'; }
+  else { bhex.style.display = 'none'; btxt.textContent = back; }
+  backFace.append(bhex, btxt);
+  inner.append(front, backFace);
+  el.appendChild(inner);
   deck.appendChild(el);
-  gsap.set(el, { rotate: (i - 2) * 5, x: (i - 2) * 14, y: Math.abs(i - 2) * 4, zIndex: i });
+  gsap.set(el, { rotate: (i - 2.5) * 4, x: (i - 2.5) * 13, y: Math.abs(i - 2.5) * 4, zIndex: i });
   el.addEventListener('mouseenter', () => gsap.to(el, { y:'-=14', duration:.25, ease:'power2.out' }));
   el.addEventListener('mouseleave', () => gsap.to(el, { y:'+=14', duration:.35, ease:'power2.out' }));
+  let flipped = false;
+  el.addEventListener('click', () => {
+    flipped = !flipped;
+    if (key === 'divine' && flipped){
+      bhex.textContent = HEXAGRAMS[Math.floor(Math.random() * HEXAGRAMS.length)];
+      btxt.textContent = OMENS[Math.floor(Math.random() * OMENS.length)];
+    }
+    gsap.to(inner, { rotationY: flipped ? 180 : 0, duration:.55, ease:'power3.inOut' });
+  });
   return el;
 });
 let deckOpen = false;
 deck.addEventListener('mouseenter', () => {
   if (deckOpen) return; deckOpen = true;
   pcards.forEach((el, i) => gsap.to(el, {
-    x: (i - 2) * 118, rotate: (i - 2) * 4, y: Math.abs(i - 2) * 10,
+    x: (i - 2.5) * 108, rotate: (i - 2.5) * 3.2, y: Math.abs(i - 2.5) * 9,
     duration:.55, ease:'power3.out',
   }));
 });
 deck.addEventListener('mouseleave', () => {
   deckOpen = false;
   pcards.forEach((el, i) => gsap.to(el, {
-    x: (i - 2) * 14, rotate: (i - 2) * 5, y: Math.abs(i - 2) * 4,
+    x: (i - 2.5) * 13, rotate: (i - 2.5) * 4, y: Math.abs(i - 2.5) * 4,
     duration:.55, ease:'power3.inOut',
   }));
 });
