@@ -661,10 +661,10 @@
   <!-- ROW E: work list (5) + big preview (7) -->
   <div class="cell cell--flush s5 rv">
     <div class="worklist" id="worklist">
-      <a class="work" href="https://datedrop-nu.vercel.app" target="_blank" rel="noopener">
-        <div class="name"><span class="arr">⇢</span>DATEDROP</div>
-        <div class="desc" data-i="w1">周四收到计划，周六只管出门：双人各滑一遍卡片的约会策划器</div>
-        <div class="tags"><span><i></i>Web App</span><span><i></i>Consumer</span><span><i></i>Matching</span></div>
+      <a class="work" href="https://github.com/Akw0od/job-master" target="_blank" rel="noopener">
+        <div class="name"><span class="arr">⇢</span>JOB MASTER</div>
+        <div class="desc" data-i="w1">求职副驾驶：按 JD 挑经历、改简历、生成投递包，提交键永远留给本人</div>
+        <div class="tags"><span><i></i>Agent Skill</span><span><i></i>Job Search</span><span><i></i>Python</span></div>
       </a>
       <a class="work" href="#">
         <div class="name"><span class="arr">⇢</span>TMIND AI</div>
@@ -689,7 +689,7 @@
         <div class="tv-shell">
           <div class="tv-screen" id="tvScreen" title="点击访问该网站">
             <div class="wscreen" id="wscreen">
-              <img src="assets/work-datedrop.jpg" alt="DateDrop">
+              <img src="assets/work-jobmaster.jpg" alt="Job Master">
               <img src="assets/work-tmind.jpg" alt="TMind AI" loading="lazy">
               <img src="assets/work-taoistfate.jpg" alt="TaoistFate 玄境" loading="lazy">
               <img src="assets/work-huskypaths.jpg" alt="Husky Paths" loading="lazy">
@@ -898,7 +898,7 @@ const I18N = {
     fhint:'悬停试一个字体，陪我玩玩 →',
     stat1:'Products Designed', stat2:'Design Experience',
     workshint:'Akw0od 的精选作品。挑一个看看，光标放上去就能预览。',
-    w1:'周四收到计划，周六只管出门：双人各滑一遍卡片的约会策划器',
+    w1:'求职副驾驶：按 JD 挑经历、改简历、生成投递包，提交键永远留给本人',
     w2:'让心理咨询学员和 AI 来访者练真实会谈，练完立刻拿到反馈',
     w3:'玄境：传统命理 × LLM，排盘引擎负责算，AI 只负责解读',
     w4:'UW 校友去向地图：把「学长们都去哪了」画在一颗地球上',
@@ -941,7 +941,7 @@ const I18N = {
     fhint:'Hover a font, play with me →',
     stat1:'Products Designed', stat2:'Years of Design',
     workshint:"Akw0od's selected works. Hover any row to preview.",
-    w1:'Plans land on Thursday, you just show up Saturday: a date planner both of you swipe through',
+    w1:'A job-hunt copilot: picks your best evidence per JD, tailors the resume, preps the packet — you press submit',
     w2:'Counseling students rehearse real sessions with AI clients, and get instant feedback',
     w3:'TaoistFate: traditional Chinese astrology × LLM. The engine computes, AI only interprets',
     w4:'A living map of where UW alumni actually went, drawn on a globe',
@@ -1146,9 +1146,9 @@ document.querySelectorAll('.work[href="#"]').forEach(a => {
 });
 
 /* ============ WORKS HOVER PREVIEW ============ */
-const PREV_BG = ['#20090f', '#cfe3da', '#171310', '#4b2e83'];
-const PREV_URL = ['https://datedrop-nu.vercel.app', null, 'https://taoistfate.com', 'https://huskypaths.com'];
-const PREV_NAME = ['datedrop', 'tmind', 'taoistfate.com', 'huskypaths.com'];
+const PREV_BG = ['#24292f', '#cfe3da', '#171310', '#4b2e83'];
+const PREV_URL = ['https://github.com/Akw0od/job-master', null, 'https://taoistfate.com', 'https://huskypaths.com'];
+const PREV_NAME = ['github/job-master', 'tmind', 'taoistfate.com', 'huskypaths.com'];
 const wpreview = document.getElementById('wpreview');
 const wshots = [...document.querySelectorAll('#wscreen img')];
 const tvNoise = document.getElementById('tvNoise');
