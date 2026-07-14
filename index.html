@@ -429,6 +429,12 @@
   .player .ptrack{flex:1;height:4px;border-radius:2px;background:#3a3a34;overflow:hidden;}
   .player .pfill{height:100%;width:0%;background:var(--accent);}
   .player .plabel{font-family:var(--font-m);font-size:10px;letter-spacing:.1em;color:#b9b4a2;text-transform:uppercase;}
+  .player .fmsw{
+    width:auto;height:26px;border-radius:6px;border:1px solid #3a3934;cursor:pointer;
+    background:#2b2a25;color:#b9b4a2;font-family:var(--font-m);font-size:10px;letter-spacing:.08em;
+    padding:0 10px;flex:none;transition:background .2s;
+  }
+  .player .fmsw:hover{background:#3a3934;}
 
   /* ============ SHIPPING LOG ============ */
   .shiplog ul{list-style:none;margin-top:22px;}
@@ -547,6 +553,38 @@
   .mailrow .arr{color:#aabaff;font-family:var(--font-m);transition:transform .3s;}
   .mailrow .at{color:#aabaff;}
   .mailrow:hover .arr{transform:translateX(6px);}
+
+  .exportbtn{
+    margin-top:22px;align-self:flex-start;
+    font-family:var(--font-m);font-size:12px;letter-spacing:.08em;
+    background:var(--card);border:2px solid var(--ink);border-radius:8px;
+    padding:10px 18px;cursor:pointer;box-shadow:3px 3px 0 rgba(23,22,15,.2);
+    transition:transform .15s,background .2s;
+  }
+  .exportbtn:hover{transform:translate(-1px,-1px);background:var(--tint);}
+  #lookList li{transition:color .2s;}
+  #lookList li:hover span{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+  .receipt{
+    position:fixed;inset:0;z-index:180;background:rgba(23,22,15,.55);
+    display:none;align-items:center;justify-content:center;padding:20px;
+    backdrop-filter:blur(4px);
+  }
+  .receipt.open{display:flex;}
+  .receipt img{
+    max-height:82vh;border-radius:6px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);
+    transform:rotate(-1.2deg);
+  }
+  .receipt .ractions{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    display:flex;gap:12px;
+  }
+  .receipt .ractions a,.receipt .ractions button{
+    font-family:var(--font-m);font-size:12px;letter-spacing:.08em;
+    background:var(--accent);color:#fff;border:2px solid var(--ink);border-radius:8px;
+    padding:10px 18px;cursor:pointer;text-decoration:none;
+  }
+  .receipt .ractions button{background:var(--card);color:var(--ink);}
 
   .mobileshot{display:flex;flex-direction:column;padding:22px 24px;}
   .mobileshot img{
@@ -840,7 +878,7 @@
 
   <!-- ROW H2: iso maze + chapel fm -->
   <div class="cell mazecell s7 rv">
-    <span class="lbl" data-i="mazehead">The Maze · 每个项目都是这么走出来的</span>
+    <span class="lbl" data-i="mazehead">The Fifth Peak · 第五座雪山进行中</span>
     <div class="maze" id="maze"></div>
   </div>
   <div class="cell chapel s5 rv">
@@ -848,6 +886,7 @@
     <div class="glass" id="glass"></div>
     <div class="player">
       <button id="playBtn" aria-label="play">▶</button>
+      <button id="fmSwitch" class="fmsw" title="换台">FM2</button>
       <div class="ptrack"><div class="pfill" id="pfill"></div></div>
       <span class="plabel" data-i="fmlabel">自制八比特电台</span>
     </div>
@@ -892,15 +931,16 @@
     </svg>
     <h2><span class="un" data-i="c1">[ 恢复上下文 ]</span><br><span data-i="c2">我们聊到</span><span class="fade" data-i="c3">哪儿了..</span></h2>
     <p data-i="c4">随时可以找我聊，聊《攻壳机动队》的赛博哲学，或者聊你的下一个项目。邮箱在这：</p>
+    <button class="exportbtn" id="exportBtn"><span data-i="exportB">⎙ 导出本次会话小票</span></button>
   </div>
   <div class="cell cell--tint likes s5 rv">
     <span class="lbl" data-i="lookHead">Looking For · 正在寻找</span>
-    <ul>
-      <li><i></i><span data-i="lk1">产品工程师 / 设计工程师的全职机会</span></li>
-      <li><i></i><span data-i="lk2">AI 产品的合作与定制开发</span></li>
-      <li><i></i><span data-i="lk3">有趣的项目，和有趣的人</span></li>
+    <ul id="lookList">
+      <li data-draft="job" style="cursor:pointer"><i></i><span data-i="lk1">产品工程师 / 设计工程师的全职机会</span></li>
+      <li data-draft="collab" style="cursor:pointer"><i></i><span data-i="lk2">AI 产品的合作与定制开发</span></li>
+      <li data-draft="fun" style="cursor:pointer"><i></i><span data-i="lk3">有趣的项目，和有趣的人</span></li>
     </ul>
-    <p style="margin-top:18px;font-size:13px;color:#6a6555;" data-i="lk4">邮箱就在下面一格 ↓</p>
+    <p style="margin-top:18px;font-size:13px;color:#6a6555;" data-i="lk4">点任意一条，邮件替你起好草稿 ✍</p>
   </div>
 
   <!-- ROW L: mail -->
@@ -931,11 +971,22 @@
 
 </div>
 
+<div class="receipt" id="receipt">
+  <img id="receiptImg" alt="session receipt">
+  <div class="ractions">
+    <a id="receiptDl" download="akw0od-session.png" data-i="rDl">保存小票</a>
+    <button id="receiptX" data-i="rX">关闭</button>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
+
+/* ============ SESSION STATS (fuels the /export receipt) ============ */
+const STATS = { t0: Date.now(), bugs: 0, boss: false, pops: 0, hex: null, zaps: 0, flips: 0 };
 
 /* ============ I18N ============ */
 const I18N = {
@@ -965,8 +1016,8 @@ const I18N = {
     deckhead:'Cards Collected · 兴趣面板',
     deckinfo:'收集进度',
     deckdesc:'每个爱好铸一张像素牌。悬停展开，点击翻面，算卦那张每次翻都不一样。',
-    mazehead:'The Maze · 每个项目都是这么走出来的',
-    fmlabel:'自制八比特电台',
+    mazehead:'The Fifth Peak · 第五座雪山进行中',
+    fmlabel:'自制八比特电台', fmlabel2:'道观频率 · 木鱼与钟',
     now1t:'正在做', now1d:'一门 AI 交互设计课',
     now2t:'正在读', now2d:'《哥德尔、艾舍尔、巴赫》第 5 章',
     now3t:'正在练', now3d:'攀岩 V3 → V4',
@@ -983,7 +1034,7 @@ const I18N = {
     lk1:'产品工程师 / 设计工程师的全职机会',
     lk2:'AI 产品的合作与定制开发',
     lk3:'有趣的项目，和有趣的人',
-    lk4:'邮箱就在下面一格 ↓',
+    lk4:'点任意一条，邮件替你起好草稿 ✍', exportB:'⎙ 导出本次会话小票', rDl:'保存小票', rX:'关闭',
     quote:'「城市不会诉说它的过去，而是像手纹一样将它包容：写在街角，写在窗格，写在楼梯的扶手上。」我做界面也是这样想的，好的产品把自己的用法藏在肌理里。',
     likeshead:'最近沉迷',
     l1:'攻壳机动队', l2:'正在学日语', l3:'乐高机械组', l4:'攀岩', l5:'克莱因蓝',
@@ -1021,8 +1072,8 @@ const I18N = {
     deckhead:'Cards Collected',
     deckinfo:'Progress',
     deckdesc:'Every hobby mints a pixel card. Hover to fan out, click to flip. The DIVINE card rerolls a hexagram every flip.',
-    mazehead:'The Maze · how every project actually goes',
-    fmlabel:'Homemade 8-bit radio',
+    mazehead:'The Fifth Peak · snow mountain no.5 in progress',
+    fmlabel:'Homemade 8-bit radio', fmlabel2:'Temple FM · woodblock & bell',
     now1t:'Building', now1d:'A course on AI interaction design',
     now2t:'Reading', now2d:'Gödel, Escher, Bach — chapter 5',
     now3t:'Training', now3d:'Climbing V3 → V4',
@@ -1039,7 +1090,7 @@ const I18N = {
     lk1:'Full-time product / design engineer roles',
     lk2:'AI product collabs and contract builds',
     lk3:'Interesting projects, interesting people',
-    lk4:'The mailbox is one cell down ↓',
+    lk4:'Click any line, the email drafts itself ✍', exportB:'⎙ Export session receipt', rDl:'Save receipt', rX:'Close',
     quote:'"The city does not tell its past, but contains it like the lines of a hand." I think about interfaces the same way: a good product hides its manual in its texture.',
     likeshead:'Current Obsessions',
     l1:'Ghost in the Shell', l2:'Learning Japanese', l3:'LEGO Technic', l4:'Bouldering', l5:'Klein Blue',
@@ -1174,6 +1225,7 @@ function fillBubbles(id, n){
     b.addEventListener('pointerdown', () => {
       if (b.classList.contains('pop')) return;
       b.classList.add('pop');
+      STATS.pops++;
       gsap.fromTo(b, { scale:1.25 }, { scale:.94, duration:.28, ease:'elastic.out(1,.45)' });
     });
     box.appendChild(b);
@@ -1228,6 +1280,7 @@ function switchChannel(i, force){
   if (!tvOn) return;
   if (i === wCur && !force) return;
   wCur = i;
+  STATS.zaps++;
   noiseBurst(.22, () => {
     wshots.forEach((img, k) => gsap.set(img, { opacity:k === i ? 1 : 0 }));
     showBadge(`CH 0${i + 1} · ${PREV_NAME[i]}`);
@@ -1480,7 +1533,9 @@ const pcards = CARDS.map(([key, name, no, back], i) => {
     if (key === 'divine' && flipped){
       bhex.textContent = HEXAGRAMS[Math.floor(Math.random() * HEXAGRAMS.length)];
       btxt.textContent = OMENS[Math.floor(Math.random() * OMENS.length)];
+      STATS.hex = bhex.textContent + ' · ' + btxt.textContent;
     }
+    STATS.flips++;
     gsap.to(inner, { rotationY: flipped ? 180 : 0, duration:.55, ease:'power3.inOut' });
   });
   return el;
@@ -1501,90 +1556,96 @@ deck.addEventListener('mouseleave', () => {
   }));
 });
 
-/* ============ ISO MAZE (generated, walls grow in, walker solves it) ============ */
-(function buildMaze(){
-  const COLS = 10, ROWS = 7, TW = 40, TH = 20, WH = 18;
-  /* recursive backtracker */
-  const seen = Array.from({length:ROWS}, () => Array(COLS).fill(false));
-  const vWall = Array.from({length:ROWS}, () => Array(COLS+1).fill(true));   /* wall left of cell c */
-  const hWall = Array.from({length:ROWS+1}, () => Array(COLS).fill(true));   /* wall above cell r */
-  const stack = [[0,0]]; seen[0][0] = true;
-  let rnd = 42;
-  const rand = () => (rnd = (rnd * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-  while (stack.length){
-    const [r, c] = stack[stack.length-1];
-    const opts = [];
-    if (r>0 && !seen[r-1][c]) opts.push([r-1,c,'u']);
-    if (r<ROWS-1 && !seen[r+1][c]) opts.push([r+1,c,'d']);
-    if (c>0 && !seen[r][c-1]) opts.push([r,c-1,'l']);
-    if (c<COLS-1 && !seen[r][c+1]) opts.push([r,c+1,'r']);
-    if (!opts.length){ stack.pop(); continue; }
-    const [nr, nc, dir] = opts[Math.floor(rand() * opts.length)];
-    if (dir==='u') hWall[r][c] = false;
-    if (dir==='d') hWall[r+1][c] = false;
-    if (dir==='l') vWall[r][c] = false;
-    if (dir==='r') vWall[r][c+1] = false;
-    seen[nr][nc] = true; stack.push([nr,nc]);
+/* ============ THE FIFTH PEAK (iso snow mountain, flag quest) ============ */
+(function buildPeak(){
+  const TW = 46, TH = 23, DZ = 15, LV = 7;      /* tile size, layer height, layers */
+  const iso = (x, y) => [(x - y) * TW / 2, (x + y) * TH / 2];
+  const OX = LV * TW / 2 + 60, OY = 40;
+  let svg = '';
+  /* pyramid: layer lv has half-size (LV-lv), stacked upward */
+  const layers = [];
+  for (let lv = 0; lv < LV; lv++){
+    const half = LV - lv;
+    const z = lv * DZ;
+    const c = [[half, -half], [half, half], [-half, half], [-half, -half]]; /* E S W N corners */
+    const P = c.map(([x, y]) => { const [a, b] = iso(x, y); return [a + OX, b + OY + (LV * TH) - z]; });
+    layers.push({ P, z });
+    const top = P.map(p => p.join(',')).join(' ');
+    const snow = lv >= LV - 3;
+    svg += `<g class="pk" data-lv="${lv}">`;
+    /* right face (SE) */
+    svg += `<polygon points="${P[0]},${P[1]},${P[1][0]},${P[1][1]+DZ},${P[0][0]},${P[0][1]+DZ}" fill="#3b5be8"/>`;
+    /* left face (SW) */
+    svg += `<polygon points="${P[1]},${P[2]},${P[2][0]},${P[2][1]+DZ},${P[1][0]},${P[1][1]+DZ}" fill="#16309f"/>`;
+    /* top */
+    svg += `<polygon points="${top}" fill="${snow ? '#f7f5ee' : (lv % 2 ? '#dfe4f5' : '#cfd7f0')}" stroke="#16309f" stroke-width="1"/>`;
+    svg += `</g>`;
   }
-  hWall[0][0] = false; hWall[ROWS][COLS-1] = false; /* entrance + exit */
-  const iso = (c, r) => [(c - r) * TW/2, (c + r) * TH/2];
-  const OX = (ROWS * TW/2) + 20, OY = 30;
-  let svg = '', walls = [];
-  /* floor */
-  for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++){
-    const [x,y] = iso(c,r);
-    const p = [[x,y],[x+TW/2,y+TH/2],[x,y+TH],[x-TW/2,y+TH/2]]
-      .map(([a,b]) => (a+OX)+','+(b+OY)).join(' ');
-    svg += `<polygon points="${p}" fill="${(r+c)%2 ? '#eae7dc' : '#e2ded0'}"/>`;
+  /* waypoints: zig-zag up the south corners of each layer */
+  const wp = layers.map((l, i) => {
+    const p = l.P[i % 2 ? 0 : 2];               /* alternate E / W corner */
+    return [p[0], p[1] - 4];
+  });
+  const peakTop = layers[LV - 1].P;
+  const summit = [(peakTop[0][0] + peakTop[2][0]) / 2, peakTop[0][1] - 10];
+  wp.push([summit[0], summit[1]]);
+  /* flags: 4 planted (climbed) + summit flag (grey until walker arrives) */
+  function flag(x, y, fill, id){
+    return `<g ${id ? `id="${id}"` : ''} transform="translate(${x},${y})">
+      <line x1="0" y1="0" x2="0" y2="-18" stroke="#17160f" stroke-width="2"/>
+      <polygon class="flagcloth" points="0,-18 14,-14 0,-10" fill="${fill}"/></g>`;
   }
-  /* wall builder: from corner (c1,r1) to (c2,r2) */
-  function wall(c1,r1,c2,r2,ord){
-    const [x1,y1] = iso(c1,r1), [x2,y2] = iso(c2,r2);
-    const face = `${x1+OX},${y1+OY} ${x2+OX},${y2+OY} ${x2+OX},${y2+OY-WH} ${x1+OX},${y1+OY-WH}`;
-    const shade = (c1===c2) ? '#16309f' : '#3b5be8';
-    walls.push({ svg:`<g class="mw" data-o="${ord}"><polygon points="${face}" fill="${shade}"/><line x1="${x1+OX}" y1="${y1+OY-WH}" x2="${x2+OX}" y2="${y2+OY-WH}" stroke="#8fa2f5" stroke-width="2"/></g>` });
-  }
-  for (let r=0;r<=ROWS;r++) for (let c=0;c<COLS;c++) if (hWall[r][c]) wall(c,r,c+1,r,r+c);
-  for (let r=0;r<ROWS;r++) for (let c=0;c<=COLS;c++) if (vWall[r][c]) wall(c,r,c,r+1,r+c);
-  walls.sort((a,b) => (a.svg.match(/data-o="(\d+)"/)[1] - b.svg.match(/data-o="(\d+)"/)[1]));
-  /* solve for walker (BFS) */
-  const prev = {};
-  const q = [[0,0]]; const vis = new Set(['0,0']);
-  while (q.length){
-    const [r,c] = q.shift();
-    if (r===ROWS-1 && c===COLS-1) break;
-    const moves = [];
-    if (r>0 && !hWall[r][c]) moves.push([r-1,c]);
-    if (r<ROWS-1 && !hWall[r+1][c]) moves.push([r+1,c]);
-    if (c>0 && !vWall[r][c]) moves.push([r,c-1]);
-    if (c<COLS-1 && !vWall[r][c+1]) moves.push([r,c+1]);
-    for (const [nr,nc] of moves){
-      const k = nr+','+nc;
-      if (!vis.has(k)){ vis.add(k); prev[k] = [r,c]; q.push([nr,nc]); }
-    }
-  }
-  const path = [];
-  let cur = [ROWS-1, COLS-1];
-  while (cur){ path.unshift(cur); cur = prev[cur[0]+','+cur[1]]; }
-  const W = (COLS+ROWS) * TW/2 + 40, H = (COLS+ROWS) * TH/2 + WH + 50;
+  let flags = '';
+  [0, 2, 3, 5].forEach((lv, k) => {
+    const p = layers[lv].P[k % 2 ? 2 : 0];
+    flags += flag(p[0], p[1], '#1f3fd8');
+  });
+  flags += flag(summit[0], summit[1], '#b8b2a1', 'summitFlag');
+  const W = LV * TW + 130, H = LV * TH + LV * DZ + 90;
   document.getElementById('maze').innerHTML =
-    `<svg viewBox="0 0 ${W} ${H}">${svg}${walls.map(w=>w.svg).join('')}<circle id="walker" r="5" fill="#1f3fd8" stroke="#fff" stroke-width="2"/></svg>`;
-  /* walls grow in on scroll */
-  gsap.set('.mw', { opacity:0, y:14 });
-  gsap.to('.mw', {
-    opacity:1, y:0, duration:.5, ease:'power2.out',
-    stagger:{ each:.02 },
+    `<svg viewBox="0 0 ${W} ${H}">${svg}${flags}
+      <g id="skier"><circle r="5.5" fill="#1f3fd8" stroke="#fff" stroke-width="2"/>
+        <rect x="-9" y="5" width="18" height="2.6" rx="1.3" fill="#17160f"/></g>
+      <g id="spray"></g></svg>`;
+  /* layers rise on scroll */
+  gsap.set('.pk', { opacity:0, y:18 });
+  gsap.to('.pk', {
+    opacity:1, y:0, duration:.5, ease:'power2.out', stagger:.09,
     scrollTrigger:{ trigger:'#maze', start:'top 80%', once:true },
   });
-  /* walker loops the solution */
-  const wk = document.getElementById('walker');
-  const tl = gsap.timeline({ repeat:-1, repeatDelay:1.2, delay:1.5 });
-  path.forEach(([r,c], i) => {
-    const [x,y] = iso(c + .5, r + .5);
-    if (i === 0) tl.set(wk, { attr:{ cx:x+OX, cy:y+OY-4 } });
-    else tl.to(wk, { attr:{ cx:x+OX, cy:y+OY-4 }, duration:.22, ease:'none' });
+  /* climb → plant flag → backflip ski descent → loop */
+  const skier = document.getElementById('skier');
+  const sflag = document.getElementById('summitFlag');
+  const spray = document.getElementById('spray');
+  const base = [layers[0].P[1][0], layers[0].P[1][1] - 4];
+  const tl = gsap.timeline({ repeat:-1, repeatDelay:2.2, delay:1.6 });
+  tl.set(skier, { x: base[0], y: base[1], rotation:0 });
+  tl.set(sflag.querySelector('.flagcloth'), { fill:'#b8b2a1' });
+  wp.forEach(p => tl.to(skier, { x:p[0], y:p[1], duration:.5, ease:'power1.inOut' }));
+  /* plant the fifth flag */
+  tl.to(sflag.querySelector('.flagcloth'), { fill:'#1f3fd8', duration:.2 })
+    .fromTo(sflag, { scale:1 }, { scale:1.35, transformOrigin:'bottom center', duration:.22, yoyo:true, repeat:1 });
+  /* descent with double backflip + snow spray */
+  tl.to(skier, {
+    x: base[0] + 26, y: base[1] + 2, rotation:720, duration:.9, ease:'power2.in',
+    onStart(){
+      for (let i = 0; i < 10; i++){
+        const d = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        d.setAttribute('r', 2 + Math.random() * 2);
+        d.setAttribute('fill', '#ffffff');
+        d.setAttribute('cx', summit[0]);
+        d.setAttribute('cy', summit[1]);
+        spray.appendChild(d);
+        gsap.fromTo(d,
+          { attr:{ cx: summit[0], cy: summit[1] } },
+          { attr:{ cx: summit[0] + (base[0] + 26 - summit[0]) * (i / 10) + (Math.random() - .5) * 24,
+                   cy: summit[1] + (base[1] - summit[1]) * (i / 10) + Math.random() * 14 },
+            opacity:0, duration:.9, delay:i * .05, ease:'power1.out',
+            onComplete(){ d.remove(); } });
+      }
+    }
   });
-  tl.to(wk, { scale:1.6, transformOrigin:'center', duration:.2, yoyo:true, repeat:3 });
+  tl.to(skier, { rotation:0, duration:.15 });
 })();
 
 /* ============ CHAPEL FM: mondrian stained glass + synth radio ============ */
@@ -1610,8 +1671,8 @@ deck.addEventListener('mouseleave', () => {
     gsap.to(p, { opacity:.55 + Math.random()*.4, duration:2 + Math.random()*3,
       yoyo:true, repeat:-1, ease:'sine.inOut', delay:Math.random()*2 });
   });
-  /* synth radio */
-  let ac = null, seq = null, step = 0, playing = false;
+  /* synth radio: FM1 8-bit loop, FM2 taoist temple (woodblock + bell) */
+  let ac = null, seq = null, step = 0, playing = false, station = 1;
   const SCALE = [261.6, 293.7, 329.6, 392, 440, 523.3];
   function note(freq, type, dur, vol, when){
     const o = ac.createOscillator(), g = ac.createGain();
@@ -1624,29 +1685,56 @@ deck.addEventListener('mouseleave', () => {
   let mel = 2;
   const playBtn = document.getElementById('playBtn');
   const pfill = document.getElementById('pfill');
-  playBtn.addEventListener('click', () => {
-    if (!playing){
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      ac.resume();
+  const fmSwitch = document.getElementById('fmSwitch');
+  const glassEl = document.getElementById('glass');
+  function startSeq(){
+    if (station === 1){
       seq = setInterval(() => {
         const t = ac.currentTime;
-        if (step % 8 === 0) note(SCALE[0]/2, 'square', .3, .05, t);      /* bass */
+        if (step % 8 === 0) note(SCALE[0]/2, 'square', .3, .05, t);
         if (step % 8 === 4) note(SCALE[3]/2, 'square', .25, .04, t);
-        if (Math.random() > .4){                                          /* melody walk */
+        if (Math.random() > .4){
           mel = Math.min(5, Math.max(0, mel + (Math.random() > .5 ? 1 : -1)));
           note(SCALE[mel], 'triangle', .22, .06, t);
         }
         step++;
       }, 150);
+    } else {
+      seq = setInterval(() => {
+        const t = ac.currentTime;
+        note(760 + Math.random() * 60, 'square', .045, .08, t);           /* muyu tap */
+        if (Math.random() < .18) note(820, 'square', .04, .05, t + .16);  /* double tap */
+        if (step % 12 === 11){                                             /* temple bell */
+          note(146.8, 'sine', 3.5, .10, t + .3);
+          note(293.7, 'sine', 2.4, .04, t + .3);
+        }
+        step++;
+      }, 620);
+    }
+  }
+  function stopSeq(){ clearInterval(seq); }
+  playBtn.addEventListener('click', () => {
+    if (!playing){
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      startSeq();
       gsap.fromTo(pfill, { width:'0%' }, { width:'100%', duration:16, ease:'none', repeat:-1 });
       playBtn.textContent = '⏸';
     } else {
-      clearInterval(seq);
+      stopSeq();
       gsap.killTweensOf(pfill); gsap.set(pfill, { width:'0%' });
       playBtn.textContent = '▶';
     }
     playing = !playing;
   });
+  const fmLabel = document.querySelector('.plabel');
+  function applyStation(){
+    fmSwitch.textContent = station === 1 ? 'FM2' : 'FM1';
+    fmLabel.textContent = I18N[LANG][station === 1 ? 'fmlabel' : 'fmlabel2'];
+    glassEl.style.filter = station === 2 ? 'sepia(.55) hue-rotate(-18deg) saturate(1.5)' : '';
+    if (playing){ stopSeq(); startSeq(); }
+  }
+  fmSwitch.addEventListener('click', () => { station = station === 1 ? 2 : 1; applyStation(); });
 })();
 
 /* ============ GENGAR SQUADRON (hero mini-game: side-scroll shooter) ============ */
@@ -1735,6 +1823,7 @@ deck.addEventListener('mouseleave', () => {
   }
   function addKill(x, y){
     kills++;
+    STATS.bugs = Math.max(STATS.bugs, kills);
     const nlv = lvOf(kills);
     if (nlv > lv){ lv = nlv; fly(LVNAME[lv] + ' ↑', x, y - 20, '#1f3fd8'); }
     if (ultraT <= 0){
@@ -1750,6 +1839,7 @@ deck.addEventListener('mouseleave', () => {
   }
   function winGame(){
     state = 'win';
+    STATS.boss = true;
     ubtn.style.display = 'none';
     if (kills > best){ best = kills; localStorage.setItem('squad-best', best); }
     for (let i = 0; i < 5; i++){
@@ -2030,6 +2120,97 @@ deck.addEventListener('mouseleave', () => {
   })();
   updScore();
 })();
+
+/* ============ LOOKING FOR: one-click mail drafts ============ */
+const DRAFTS = {
+  zh: {
+    job:    ['全职机会：产品/设计工程师', '你好 Akw0od：%0D%0A%0D%0A我们在招产品/设计工程师，看了你的作品集（akw0od-folio.vercel.app），想约个时间聊聊。%0D%0A%0D%0A公司/团队：%0D%0A职位方向：%0D%0A薪资范围：%0D%0A'],
+    collab: ['AI 产品合作', '你好 Akw0od：%0D%0A%0D%0A我这边有一个 AI 产品的想法/项目，想找你聊聊合作或定制开发。%0D%0A%0D%0A项目一句话：%0D%0A预算范围：%0D%0A期望时间：%0D%0A'],
+    fun:    ['有个有趣的东西给你看', '你好 Akw0od：%0D%0A%0D%0A没什么正事，就是觉得这个东西你会感兴趣：%0D%0A%0D%0A'],
+  },
+  en: {
+    job:    ['Full-time: product/design engineer', 'Hi Akw0od,%0D%0A%0D%0AWe are hiring a product/design engineer and loved your portfolio (akw0od-folio.vercel.app). Would you have time for a chat?%0D%0A%0D%0ACompany:%0D%0ARole:%0D%0ARange:%0D%0A'],
+    collab: ['AI product collab', 'Hi Akw0od,%0D%0A%0D%0AI have an AI product idea/project and would love to talk about a collab or contract build.%0D%0A%0D%0AOne-liner:%0D%0ABudget:%0D%0ATimeline:%0D%0A'],
+    fun:    ['Something fun for you', 'Hi Akw0od,%0D%0A%0D%0ANo business, just thought you would enjoy this:%0D%0A%0D%0A'],
+  },
+};
+document.querySelectorAll('#lookList li').forEach(li => {
+  li.addEventListener('click', () => {
+    const [sub, body] = DRAFTS[LANG][li.dataset.draft];
+    location.href = `mailto:gaoao2300@gmail.com?subject=${encodeURIComponent(sub)}&body=${body}`;
+  });
+});
+
+/* ============ /EXPORT: session receipt ============ */
+function drawReceipt(){
+  const zh = LANG === 'zh';
+  const mins = Math.floor((Date.now() - STATS.t0) / 60000);
+  const secs = Math.floor(((Date.now() - STATS.t0) % 60000) / 1000);
+  const rows = [
+    [zh ? '停留时长' : 'TIME ON SITE', `${mins}m ${secs}s`],
+    [zh ? '修复 BUG' : 'BUGS FIXED', String(STATS.bugs)],
+    [zh ? '祖传屎山' : 'LEGACY BUG', STATS.boss ? (zh ? '已重构 ✓' : 'REFACTORED ✓') : (zh ? '在逃' : 'AT LARGE')],
+    [zh ? '戳破泡泡' : 'BUBBLES POPPED', String(STATS.pops)],
+    [zh ? '翻牌次数' : 'CARDS FLIPPED', String(STATS.flips)],
+    [zh ? '电视换台' : 'TV ZAPS', String(STATS.zaps)],
+    [zh ? '今日卦象' : 'HEXAGRAM', STATS.hex || (zh ? '未起卦' : 'NOT CAST')],
+  ];
+  const dpr2 = 2, W2 = 400, line = 40;
+  const H2 = 240 + rows.length * line + 120;
+  const c = document.createElement('canvas');
+  c.width = W2 * dpr2; c.height = H2 * dpr2;
+  const g = c.getContext('2d');
+  g.scale(dpr2, dpr2);
+  g.fillStyle = '#faf8f2'; g.fillRect(0, 0, W2, H2);
+  g.fillStyle = '#17160f';
+  g.font = '700 22px "DotGothic16", monospace';
+  g.textAlign = 'center';
+  g.fillText('AKW0OD.LOG', W2/2, 46);
+  g.font = '11px "Space Mono", monospace';
+  g.fillStyle = '#8f8a79';
+  g.fillText(new Date().toLocaleString(zh ? 'zh-CN' : 'en-US'), W2/2, 68);
+  g.fillText('akw0od-folio.vercel.app', W2/2, 86);
+  const dash = y => {
+    g.strokeStyle = '#c9c4b4'; g.setLineDash([5, 5]);
+    g.beginPath(); g.moveTo(24, y); g.lineTo(W2-24, y); g.stroke(); g.setLineDash([]);
+  };
+  dash(104);
+  g.textAlign = 'left';
+  rows.forEach(([k, v], i) => {
+    const y = 140 + i * line;
+    g.fillStyle = '#8f8a79'; g.font = '11px "Space Mono", monospace';
+    g.fillText(k, 28, y);
+    g.fillStyle = '#1f3fd8'; g.font = '700 15px "DotGothic16", monospace';
+    const maxW = W2 - 56;
+    let val = v;
+    while (g.measureText(val).width > maxW && val.length > 2) val = val.slice(0, -2);
+    g.fillText(val, 28, y + 19);
+  });
+  const by = 140 + rows.length * line + 8;
+  dash(by);
+  g.fillStyle = '#17160f'; g.font = '12px "Space Mono", monospace';
+  g.textAlign = 'center';
+  g.fillText(zh ? '上下文已保存，欢迎再来。' : 'Context saved. Come back anytime.', W2/2, by + 30);
+  g.fillText('— AKW0OD & THE FLEET', W2/2, by + 50);
+  /* fake barcode */
+  let bx = 60;
+  while (bx < W2 - 60){
+    const bw = 1 + Math.random() * 4;
+    g.fillRect(bx, by + 66, bw, 30);
+    bx += bw + 1 + Math.random() * 4;
+  }
+  return c.toDataURL('image/png');
+}
+const receiptEl = document.getElementById('receipt');
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const url = drawReceipt();
+  document.getElementById('receiptImg').src = url;
+  document.getElementById('receiptDl').href = url;
+  receiptEl.classList.add('open');
+  gsap.fromTo('#receiptImg', { y:40, opacity:0, rotation:-4 }, { y:0, opacity:1, rotation:-1.2, duration:.5, ease:'power3.out' });
+});
+document.getElementById('receiptX').addEventListener('click', () => receiptEl.classList.remove('open'));
+receiptEl.addEventListener('click', e => { if (e.target === receiptEl) receiptEl.classList.remove('open'); });
 
 /* ============ TODOS ============ */
 document.querySelectorAll('.todos li').forEach(el => {
