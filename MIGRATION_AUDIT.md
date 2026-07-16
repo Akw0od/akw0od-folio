@@ -9,7 +9,7 @@ Audit of claims vs code at commit `3d448a3` (2026-07-14). Codebase is source of 
 | Five-act structure, IKB act bands | IMPLEMENTED | 5 `.sechead` bands in HTML; commit `da70de6` |
 | Shooter + wingmen + think levels + ULTRACODE + LEGACY BUG boss + win state | IMPLEMENTED | one IIFE, `STATS.boss` set in `winGame()` |
 | CRT TV, remote, noise zap, power off, click-to-visit / SIGNAL LOST | IMPLEMENTED | `switchChannel/noiseBurst/tvPwr` |
-| TV channels: JobMaster(GitHub)/TMind(Vercel)/TaoistFate(EN)/HuskyPaths(EN) | IMPLEMENTED | `PREV_URL=[repo, tmind-web, taoistfate, huskypaths]`; EN screenshots in assets |
+| TV channels: TMind(Vercel)/TaoistFate(EN)/HuskyPaths(EN)/JobMaster(GitHub) | IMPLEMENTED | `PREV_URL=[tmind-web, taoistfate, huskypaths, repo]`; Job Master uses a product dashboard screenshot |
 | Pipeline card, Shipping Log, Now, Stack, quote | IMPLEMENTED | `.pipe` CSS/HTML present |
 | 6-card interest deck with flip + hexagram reroll | IMPLEMENTED | `CARDS` len 6, `HEXAGRAMS/OMENS` |
 | Fifth Peak mountain (climb/flag/backflip/spray) | IMPLEMENTED | `buildPeak()` |

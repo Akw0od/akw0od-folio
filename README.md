@@ -44,10 +44,10 @@ The contract checks cover current project links, sharing metadata, semantic cont
 index.html        everything: CSS → HTML (5 narrative acts) → JS modules
 assets/
   avatar.jpg            hero portrait illustration
-  work-jobmaster.jpg    TV channel 1 (GitHub repo screenshot)
-  work-tmind.jpg        TV channel 2
-  work-taoistfate.jpg   TV channel 3 (EN version)
-  work-huskypaths.jpg   TV channel 4 (EN version)
+  work-tmind.jpg        TV channel 1
+  work-taoistfate.jpg   TV channel 2 (EN version)
+  work-huskypaths.jpg   TV channel 3 (EN version)
+  work-jobmaster.jpg    TV channel 4 (product dashboard screenshot)
 .vercel/          Vercel project link (do not edit)
 ```
 

@@ -27,7 +27,7 @@ Blue full-width bands divide the page: `< HELLO />` → `< WORKS />` → `< HOW 
 
 **Act 2 · WORKS**
 - **CRT TV preview**: 4 channels, remote control (CH1-4 + power), channel-zap white-noise burst (canvas), green phosphor channel badge, CRT power-off line collapse, scanlines + vignette. Click screen → opens project URL; channels without a public URL show "SIGNAL LOST".
-- Channels: 1 JOB MASTER (github.com/Akw0od/job-master — repo screenshot; no deployed site), 2 TMIND AI (tmind-web.vercel.app), 3 TAOISTFATE (taoistfate.com, EN screenshot), 4 HUSKY PATHS (huskypaths.com, EN screenshot). Hovering the project list also zaps channels.
+- Channels: 1 TMIND AI (tmind-web.vercel.app), 2 TAOISTFATE (taoistfate.com, EN screenshot), 3 HUSKY PATHS (huskypaths.com, EN screenshot), 4 JOB MASTER (github.com/Akw0od/job-master — product dashboard screenshot; no deployed site). Hovering the project list also zaps channels.
 
 **Act 3 · HOW I SHIP**
 - 4-step pipeline card (idea → pair with Claude Code → ship → next) with animated arrows.
@@ -57,7 +57,7 @@ Blue full-width bands divide the page: `< HELLO />` → `< WORKS />` → `< HOW 
 - Beat-the-boss unlocks a 7th pixel card (collection/game cross-link).
 - GitHub contribution heatmap cell.
 - `prefers-reduced-motion` support.
-- Replace CH1 with the deployed Job Master site once it ships (`PREV_URL[0]`, screenshot, copy).
+- Replace CH4 with the deployed Job Master site once it ships (`PREV_URL[3]`, screenshot, copy).
 
 ### DEPRECATED (existed earlier in this codebase, since removed)
 - Pong cell (redundant with hero game) — removed in five-act restructure.

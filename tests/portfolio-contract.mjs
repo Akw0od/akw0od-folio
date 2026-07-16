@@ -1,11 +1,28 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const jobMasterImage = readFileSync(new URL('../assets/work-jobmaster.jpg', import.meta.url));
 
 const checks = [
   ['TMIND work row links to the live site', () => assert.match(html, /<a class="work" href="https:\/\/tmind-web\.vercel\.app" target="_blank" rel="noopener">/)],
-  ['TV channel 2 uses the same live TMIND URL', () => assert.match(html, /const PREV_URL = \['https:\/\/github\.com\/Akw0od\/job-master', 'https:\/\/tmind-web\.vercel\.app'/)],
+  ['Job Master is the final work item', () => {
+    const workList = html.match(/<div class="worklist" id="worklist">([\s\S]*?)\n    <\/div>\n  <\/div>/)?.[1] ?? '';
+    const order = [...workList.matchAll(/<div class="name"><span class="arr">⇢<\/span>([^<]+)<\/div>/g)].map(match => match[1]);
+    assert.deepEqual(order, ['TMIND AI', 'TAOISTFATE', 'HUSKY PATHS', 'JOB MASTER']);
+  }],
+  ['TV channels mirror the requested work order', () => {
+    assert.match(html, /const PREV_BG = \['#cfe3da', '#171310', '#4b2e83', '#24292f'\]/);
+    assert.match(html, /const PREV_URL = \['https:\/\/tmind-web\.vercel\.app', 'https:\/\/taoistfate\.com', 'https:\/\/huskypaths\.com', 'https:\/\/github\.com\/Akw0od\/job-master'\]/);
+    assert.match(html, /const PREV_NAME = \['tmind', 'taoistfate\.com', 'huskypaths\.com', 'github\/job-master'\]/);
+    const screen = html.match(/<div class="wscreen" id="wscreen">([\s\S]*?)<\/div>/)?.[1] ?? '';
+    const images = [...screen.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(images, ['assets/work-tmind.jpg', 'assets/work-taoistfate.jpg', 'assets/work-huskypaths.jpg', 'assets/work-jobmaster.jpg']);
+  }],
+  ['Job Master uses the supplied dashboard screenshot', () => {
+    assert.equal(createHash('sha256').update(jobMasterImage).digest('hex'), 'e170d71fc90176000fea240409f43f2e53b27d8318409e1bd870a5ede1f3c173');
+  }],
   ['SEO description names the current Job Master project', () => {
     const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1] ?? '';
     assert.match(description, /Job Master/);

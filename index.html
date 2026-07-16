@@ -732,11 +732,6 @@
   <!-- ROW E: work list (5) + big preview (7) -->
   <div class="cell cell--flush s5 rv">
     <div class="worklist" id="worklist">
-      <a class="work" href="https://github.com/Akw0od/job-master" target="_blank" rel="noopener">
-        <div class="name"><span class="arr">⇢</span>JOB MASTER</div>
-        <div class="desc" data-i="w1">求职副驾驶：按 JD 挑经历、改简历、生成投递包，提交键永远留给本人</div>
-        <div class="tags"><span><i></i>Agent Skill</span><span><i></i>Job Search</span><span><i></i>Python</span></div>
-      </a>
       <a class="work" href="https://tmind-web.vercel.app" target="_blank" rel="noopener">
         <div class="name"><span class="arr">⇢</span>TMIND AI</div>
         <div class="desc" data-i="w2">让心理咨询学员和 AI 来访者练真实会谈，练完立刻拿到反馈</div>
@@ -752,6 +747,11 @@
         <div class="desc" data-i="w4">UW 校友去向地图：把「学长们都去哪了」画在一颗地球上</div>
         <div class="tags"><span><i></i>Web App</span><span><i></i>Community</span><span><i></i>Data Viz</span></div>
       </a>
+      <a class="work" href="https://github.com/Akw0od/job-master" target="_blank" rel="noopener">
+        <div class="name"><span class="arr">⇢</span>JOB MASTER</div>
+        <div class="desc" data-i="w1">求职副驾驶：按 JD 挑经历、改简历、生成投递包，提交键永远留给本人</div>
+        <div class="tags"><span><i></i>Agent Skill</span><span><i></i>Job Search</span><span><i></i>Python</span></div>
+      </a>
     </div>
   </div>
   <div class="cell cell--flush s7 rv">
@@ -760,10 +760,10 @@
         <div class="tv-shell">
           <div class="tv-screen" id="tvScreen" role="link" tabindex="0" data-aria-i="tvVisit" data-title-i="tvVisit">
             <div class="wscreen" id="wscreen">
-              <img src="assets/work-jobmaster.jpg" alt="Job Master">
-              <img src="assets/work-tmind.jpg" alt="TMind AI" loading="lazy">
+              <img src="assets/work-tmind.jpg" alt="TMind AI">
               <img src="assets/work-taoistfate.jpg" alt="TaoistFate 玄境" loading="lazy">
               <img src="assets/work-huskypaths.jpg" alt="Husky Paths" loading="lazy">
+              <img src="assets/work-jobmaster.jpg" alt="Job Master" loading="lazy">
             </div>
             <canvas id="tvNoise"></canvas>
             <div class="chbadge" id="chBadge">CH 01</div>
@@ -1262,9 +1262,9 @@ function fillBubbles(id, n){
 fillBubbles('bubbles1', 42);
 
 /* ============ WORKS HOVER PREVIEW ============ */
-const PREV_BG = ['#24292f', '#cfe3da', '#171310', '#4b2e83'];
-const PREV_URL = ['https://github.com/Akw0od/job-master', 'https://tmind-web.vercel.app', 'https://taoistfate.com', 'https://huskypaths.com'];
-const PREV_NAME = ['github/job-master', 'tmind', 'taoistfate.com', 'huskypaths.com'];
+const PREV_BG = ['#cfe3da', '#171310', '#4b2e83', '#24292f'];
+const PREV_URL = ['https://tmind-web.vercel.app', 'https://taoistfate.com', 'https://huskypaths.com', 'https://github.com/Akw0od/job-master'];
+const PREV_NAME = ['tmind', 'taoistfate.com', 'huskypaths.com', 'github/job-master'];
 const wpreview = document.getElementById('wpreview');
 const wshots = [...document.querySelectorAll('#wscreen img')];
 const tvNoise = document.getElementById('tvNoise');

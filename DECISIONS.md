@@ -9,7 +9,7 @@ Key choices and why. All IMPLEMENTED unless noted.
 5. **Pixel art as code.** All sprites (ship, wingmen, bugs, boss, 6 interest cards) are char-matrix strings rendered via canvas `fillRect`; iso mountain and stained glass are generated geometry. Zero image assets for art; JPEG assets are only real product screenshots + portrait.
 6. **i18n via in-page dictionary** (`data-i` + `I18N`), not routes/SSR. Every user-facing string must exist in both `zh` and `en`.
 7. **Images: JPEG via `sips`, not WebP** — local ffmpeg lacks webp encoder, macOS `sips` was the available tool. 8.4MB PNG → 1.3MB JPG. PLANNED: WebP/AVIF if a proper encoder enters the toolchain.
-8. **TV channels with no public URL use `PREV_URL=null` → "SIGNAL LOST"** rather than fake links. CH1 Job Master intentionally points at its GitHub repo (product not deployed); CH2 TMind points at its Vercel marketing site.
+8. **TV channels with no public URL use `PREV_URL=null` → "SIGNAL LOST"** rather than fake links. CH4 Job Master intentionally points at its GitHub repo (product not deployed); CH1 TMind points at its Vercel marketing site.
 9. **Contact = drafted mailto + printable session receipt**, no forms/backend. Email address is deliberately public. Receipt reads a global `STATS` object instrumented across toys — the "[ context truncated ]" opening pays off as "context saved" at exit.
 10. **Deploy = Vercel CLI from local**, git is history-only (no CI, no git-push integration). Commit before deploy is the convention; a mid-session rollback (`git checkout HEAD -- index.html`) already saved the project once.
 11. **LinkedIn links point at `/feed/`** — TEMPORARY (owner to supply `linkedin.com/in/<id>`).
