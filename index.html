@@ -4,12 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Akw0od — Design Engineer & AI Builder</title>
-<meta name="description" content="Akw0od 的个人作品集：0→1 AI 产品，从设计稿到全栈落地。DateDrop / TMind / TaoistFate / Husky Paths，附一场可以打通关的像素飞机大战。">
+<meta name="description" content="Akw0od 的个人作品集：0→1 AI 产品，从设计稿到全栈落地。Job Master / TMind AI / TaoistFate / Husky Paths，附一场可以打通关的像素飞机大战。">
+<link rel="canonical" href="https://akw0od-folio.vercel.app/">
 <meta property="og:title" content="Akw0od — Design Engineer & AI Builder">
 <meta property="og:description" content="Weird ideas, disciplined execution. AI products from 0 to 1 — plus a playable pixel shmup with an ULTRACODE laser.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/avatar.jpg">
+<meta property="og:url" content="https://akw0od-folio.vercel.app/">
+<meta property="og:image" content="https://akw0od-folio.vercel.app/assets/avatar.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Akw0od — Design Engineer & AI Builder">
+<meta name="twitter:description" content="Weird ideas, disciplined execution. AI products from 0 to 1.">
+<meta name="twitter:image" content="https://akw0od-folio.vercel.app/assets/avatar.jpg">
 <!--
   Row-based bento portfolio for Akw0od (kashyaprayas interaction study, v3).
   v3: bone/ink/IKB palette, real zh-EN i18n toggle, bigger full-bleed work preview,
@@ -97,7 +102,11 @@
     padding:20px 10px;text-align:center;cursor:pointer;
     font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
     transition:background .25s,color .25s;
-    display:grid;place-items:center;
+    display:grid;place-items:center;color:inherit;text-decoration:none;font-family:inherit;
+  }
+  button.cell{appearance:none;width:100%;font:inherit;color:inherit;}
+  .cell:focus-visible,.work:focus-visible,.tv-screen:focus-visible,.pcard:focus-visible,#lookList li:focus-visible{
+    outline:3px solid var(--accent);outline-offset:-4px;
   }
   .strip .cell:hover{background:var(--accent);color:#fff;}
   .b{color:var(--accent);font-family:var(--font-m);}
@@ -547,7 +556,7 @@
     display:flex;align-items:center;gap:18px;padding:26px 30px;
     font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:.04em;cursor:pointer;
     background:var(--accent);border-color:var(--accent);color:#fff;
-    transition:background .3s;
+    transition:background .3s;text-decoration:none;
   }
   .mailrow:hover{background:var(--accent-deep);}
   .mailrow .arr{color:#aabaff;font-family:var(--font-m);transition:transform .3s;}
@@ -640,18 +649,18 @@
 
   <!-- ROW A: nav + socials + lang -->
   <div class="strip s7 rv">
-    <div class="cell dm mono"><span><span class="b">&lt;</span> HOME <span class="b">/&gt;</span></span></div>
-    <div class="cell" data-go="#works">WORK</div>
-    <div class="cell" data-go="#about">ABOUT</div>
-    <div class="cell" data-go="#contact">CONTACT</div>
+    <button type="button" class="cell dm mono" data-go="#top"><span><span class="b">&lt;</span> HOME <span class="b">/&gt;</span></span></button>
+    <button type="button" class="cell" data-go="#works">WORK</button>
+    <button type="button" class="cell" data-go="#about">ABOUT</button>
+    <button type="button" class="cell" data-go="#contact">CONTACT</button>
   </div>
   <div class="strip s5 rv">
-    <div class="cell icell" id="navLinkedin" title="LinkedIn" onclick="window.open('https://www.linkedin.com/feed/','_blank')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></div>
-    <div class="cell icell" onclick="location.href='mailto:gaoao2300@gmail.com'" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
-    <div class="cell langcell mono" id="langToggle" style="font-size:12.5px;letter-spacing:.1em;">
+    <a class="cell icell" id="navLinkedin" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></a>
+    <a class="cell icell" href="mailto:gaoao2300@gmail.com" aria-label="Email" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+    <button type="button" class="cell langcell mono" id="langToggle" data-aria-i="langToggleLabel" style="font-size:12.5px;letter-spacing:.1em;">
       <span><span id="langZh" class="on">中</span> / <span id="langEn">EN</span></span>
-    </div>
-    <div class="cell mono" style="font-size:11px;letter-spacing:.14em;color:var(--gray);" onclick="window.open('https://github.com/Akw0od','_blank')">GitHub ↗</div>
+    </button>
+    <a class="cell mono" href="https://github.com/Akw0od" target="_blank" rel="noopener" style="font-size:11px;letter-spacing:.14em;color:var(--gray);">GitHub ↗</a>
   </div>
 
   <!-- ACT 1: HELLO -->
@@ -728,7 +737,7 @@
         <div class="desc" data-i="w1">求职副驾驶：按 JD 挑经历、改简历、生成投递包，提交键永远留给本人</div>
         <div class="tags"><span><i></i>Agent Skill</span><span><i></i>Job Search</span><span><i></i>Python</span></div>
       </a>
-      <a class="work" href="#">
+      <a class="work" href="https://tmind-web.vercel.app" target="_blank" rel="noopener">
         <div class="name"><span class="arr">⇢</span>TMIND AI</div>
         <div class="desc" data-i="w2">让心理咨询学员和 AI 来访者练真实会谈，练完立刻拿到反馈</div>
         <div class="tags"><span><i></i>SaaS</span><span><i></i>Clinical Training</span><span><i></i>LLM</span></div>
@@ -749,7 +758,7 @@
     <div class="wpreview" id="wpreview">
       <div class="tv">
         <div class="tv-shell">
-          <div class="tv-screen" id="tvScreen" title="点击访问该网站">
+          <div class="tv-screen" id="tvScreen" role="link" tabindex="0" data-aria-i="tvVisit" data-title-i="tvVisit">
             <div class="wscreen" id="wscreen">
               <img src="assets/work-jobmaster.jpg" alt="Job Master">
               <img src="assets/work-tmind.jpg" alt="TMind AI" loading="lazy">
@@ -769,7 +778,7 @@
         </div>
       </div>
       <div class="remote">
-        <button class="pwr" id="tvPwr" aria-label="power">⏻</button>
+        <button class="pwr" id="tvPwr" data-aria-i="tvPower">⏻</button>
         <button class="chb" data-ch="0">CH 1</button>
         <button class="chb" data-ch="1">CH 2</button>
         <button class="chb" data-ch="2">CH 3</button>
@@ -936,30 +945,30 @@
   <div class="cell cell--tint likes s5 rv">
     <span class="lbl" data-i="lookHead">Looking For · 正在寻找</span>
     <ul id="lookList">
-      <li data-draft="job" style="cursor:pointer"><i></i><span data-i="lk1">产品工程师 / 设计工程师的全职机会</span></li>
-      <li data-draft="collab" style="cursor:pointer"><i></i><span data-i="lk2">AI 产品的合作与定制开发</span></li>
-      <li data-draft="fun" style="cursor:pointer"><i></i><span data-i="lk3">有趣的项目，和有趣的人</span></li>
+      <li data-draft="job" role="link" tabindex="0" style="cursor:pointer"><i></i><span data-i="lk1">产品工程师 / 设计工程师的全职机会</span></li>
+      <li data-draft="collab" role="link" tabindex="0" style="cursor:pointer"><i></i><span data-i="lk2">AI 产品的合作与定制开发</span></li>
+      <li data-draft="fun" role="link" tabindex="0" style="cursor:pointer"><i></i><span data-i="lk3">有趣的项目，和有趣的人</span></li>
     </ul>
     <p style="margin-top:18px;font-size:13px;color:#6a6555;" data-i="lk4">点任意一条，邮件替你起好草稿 ✍</p>
   </div>
 
   <!-- ROW L: mail -->
-  <div class="cell cell--tint mailrow s12 rv" onclick="location.href='mailto:gaoao2300@gmail.com'">
+  <a class="cell cell--tint mailrow s12 rv" href="mailto:gaoao2300@gmail.com">
     <span class="arr">⇢</span>GAOAO2300<span class="at">@GMAIL.COM</span>
-  </div>
+  </a>
 
   <!-- ROW M: footer -->
   <div class="footgrid s12 rv">
     <div class="socol">
-      <div class="cell icell" id="footLinkedin" title="LinkedIn" onclick="window.open('https://www.linkedin.com/feed/','_blank')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></div>
-      <div class="cell icell" onclick="location.href='mailto:gaoao2300@gmail.com'" title="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></div>
-      <div class="cell icell" onclick="window.open('https://github.com/Akw0od','_blank')" title="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></div>
+      <a class="cell icell" id="footLinkedin" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.1M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg></a>
+      <a class="cell icell" href="mailto:gaoao2300@gmail.com" aria-label="Email" title="Email"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+      <a class="cell icell" href="https://github.com/Akw0od" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
     </div>
     <div class="footcol">
       <div class="foottabs">
-        <div class="cell" data-go="#top">Home</div>
-        <div class="cell" data-go="#works">Work</div>
-        <div class="cell" data-go="#about">About</div>
+        <button type="button" class="cell" data-go="#top">Home</button>
+        <button type="button" class="cell" data-go="#works">Work</button>
+        <button type="button" class="cell" data-go="#about">About</button>
       </div>
       <div class="cell footmeta">
         <span>Akw0od © 2026</span>
@@ -988,10 +997,19 @@ gsap.registerPlugin(ScrollTrigger);
 /* ============ SESSION STATS (fuels the /export receipt) ============ */
 const STATS = { t0: Date.now(), bugs: 0, boss: false, pops: 0, hex: null, zaps: 0, flips: 0 };
 
+function bindKeyboardActivation(el, handler){
+  el.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    handler();
+  });
+}
+
 /* ============ I18N ============ */
 const I18N = {
   zh: {
     loadcap:'先做出来，再做漂亮。',
+    langToggleLabel:'切换到英文', tvVisit:'访问当前项目网站', tvPower:'电视电源', noPower:'没有电源', signalLost:'信号丢失 · 未公开上线',
     resume:'简历 ⇣ PDF',
     h1a:'古怪的', h1b:'想法', h1sep:'，', h1c:'克制的', h1d:'执行', h1end:'。',
     heroP1:'你好呀！我是 ',
@@ -1048,6 +1066,7 @@ const I18N = {
   },
   en: {
     loadcap:'Ship it first, make it pretty second.',
+    langToggleLabel:'Switch to Chinese', tvVisit:'Visit the current project website', tvPower:'TV power', noPower:'NO POWER', signalLost:'SIGNAL LOST · NOT PUBLIC',
     resume:'RESUME ⇣ PDF',
     h1a:'Weird ', h1b:'ideas', h1sep:',', h1c:'disciplined ', h1d:'execution', h1end:'.',
     heroP1:"Well hello! I'm ",
@@ -1111,8 +1130,17 @@ function applyLang(){
     const k = el.dataset.i;
     if (d[k] != null) el.textContent = d[k];
   });
+  document.querySelectorAll('[data-aria-i]').forEach(el => {
+    const value = d[el.dataset.ariaI];
+    if (value != null) el.setAttribute('aria-label', value);
+  });
+  document.querySelectorAll('[data-title-i]').forEach(el => {
+    const value = d[el.dataset.titleI];
+    if (value != null) el.setAttribute('title', value);
+  });
   document.getElementById('langZh').classList.toggle('on', LANG === 'zh');
   document.getElementById('langEn').classList.toggle('on', LANG === 'en');
+  if (document.querySelector('.pcard')) syncCardLanguage();
 }
 document.getElementById('langToggle').addEventListener('click', () => {
   LANG = LANG === 'zh' ? 'en' : 'zh';
@@ -1233,14 +1261,9 @@ function fillBubbles(id, n){
 }
 fillBubbles('bubbles1', 42);
 
-/* work rows without live URLs: stop the #-jump */
-document.querySelectorAll('.work[href="#"]').forEach(a => {
-  a.addEventListener('click', e => e.preventDefault());
-});
-
 /* ============ WORKS HOVER PREVIEW ============ */
 const PREV_BG = ['#24292f', '#cfe3da', '#171310', '#4b2e83'];
-const PREV_URL = ['https://github.com/Akw0od/job-master', null, 'https://taoistfate.com', 'https://huskypaths.com'];
+const PREV_URL = ['https://github.com/Akw0od/job-master', 'https://tmind-web.vercel.app', 'https://taoistfate.com', 'https://huskypaths.com'];
 const PREV_NAME = ['github/job-master', 'tmind', 'taoistfate.com', 'huskypaths.com'];
 const wpreview = document.getElementById('wpreview');
 const wshots = [...document.querySelectorAll('#wscreen img')];
@@ -1316,15 +1339,18 @@ document.getElementById('tvPwr').addEventListener('click', () => {
   }
 });
 /* click screen = visit the site */
-document.getElementById('tvScreen').addEventListener('click', () => {
-  if (!tvOn){ showBadge('NO POWER', .8); return; }
+const tvScreen = document.getElementById('tvScreen');
+function visitCurrentWork(){
+  if (!tvOn){ showBadge(I18N[LANG].noPower, .8); return; }
   const url = PREV_URL[wCur];
   if (url) window.open(url, '_blank', 'noopener');
   else {
-    showBadge('SIGNAL LOST · 未公开上线', 1.4);
+    showBadge(I18N[LANG].signalLost, 1.4);
     gsap.fromTo('.tv-shell', { x:-4 }, { x:0, duration:.35, ease:'elastic.out(1,.3)' });
   }
-});
+}
+tvScreen.addEventListener('click', visitCurrentWork);
+bindKeyboardActivation(tvScreen, visitCurrentWork);
 
 /* ============ HERO DOT FIELD (ink dots, IKB ripple on hover) ============ */
 const hero = document.getElementById('about');
@@ -1483,20 +1509,33 @@ const SPRITES = {
     '..KKKKKKKKKKKK..','...K..K..K..K...','................','................',
     '................','................','................','................'],
 };
-const HEXAGRAMS = ['☰ 乾为天','☷ 坤为地','☳ 震为雷','☴ 巽为风','☵ 坎为水','☲ 离为火','☶ 艮为山','☱ 兑为泽'];
-const OMENS = ['宜 ship，忌拖延','宜重构，忌周五上线','宜早睡，忌 debug 到三点','大吉 · 今日 CI 必过','小凶 · 记得先备份','宜冥想，忌刷手机','中吉 · 适合开新坑'];
+const HEXAGRAMS = {
+  zh: ['☰ 乾为天','☷ 坤为地','☳ 震为雷','☴ 巽为风','☵ 坎为水','☲ 离为火','☶ 艮为山','☱ 兑为泽'],
+  en: ['☰ Qian · Heaven','☷ Kun · Earth','☳ Zhen · Thunder','☴ Xun · Wind','☵ Kan · Water','☲ Li · Fire','☶ Gen · Mountain','☱ Dui · Lake'],
+};
+const OMENS = {
+  zh: ['宜 ship，忌拖延','宜重构，忌周五上线','宜早睡，忌 debug 到三点','大吉 · 今日 CI 必过','小凶 · 记得先备份','宜冥想，忌刷手机','中吉 · 适合开新坑'],
+  en: ['Ship today; do not stall','Refactor now; never deploy Friday','Sleep early; stop debugging at 3am','Great luck · CI passes today','Small warning · back up first','Meditate; stop doomscrolling','Good luck · start the new thing'],
+};
+const DIVINE_PROMPT = { zh:'点我起一卦', en:'Flip to cast' };
 const CARDS = [
-  ['ski',    'SKI FLIPS', '01', '前空翻 ▓▓▓░░\n后空翻 ▓▓░░░\n摔跤 ▓▓▓▓▓'],
-  ['iron',   'IRON',      '02', '卧推 PR 缓涨中\n借口库存已清零'],
-  ['dao',    'NEIDAN',    '03', '内丹 · 筑基期\n大六壬 · 排课中'],
-  ['divine', 'DIVINE',    '04', null],
-  ['web',    'WEB SHIP',  '05', '11 个站在线\n最新一站：\n你正在看的这个'],
-  ['ai',     'AI PILOT',  '06', 'token 已烧\n1,048,576++\n僚机 ×2 在岗'],
+  { key:'ski', name:'SKI FLIPS', no:'01', back:{ zh:'前空翻 ▓▓▓░░\n后空翻 ▓▓░░░\n摔跤 ▓▓▓▓▓', en:'Front flip ▓▓▓░░\nBackflip ▓▓░░░\nCrashes ▓▓▓▓▓' } },
+  { key:'iron', name:'IRON', no:'02', back:{ zh:'卧推 PR 缓涨中\n借口库存已清零', en:'Bench PR inching up\nExcuse inventory: empty' } },
+  { key:'dao', name:'NEIDAN', no:'03', back:{ zh:'内丹 · 筑基期\n大六壬 · 排课中', en:'Neidan · foundation stage\nDa Liu Ren · class queued' } },
+  { key:'divine', name:'DIVINE', no:'04', back:null },
+  { key:'web', name:'WEB SHIP', no:'05', back:{ zh:'11 个站在线\n最新一站：\n你正在看的这个', en:'11 sites online\nLatest ship:\nthis one' } },
+  { key:'ai', name:'AI PILOT', no:'06', back:{ zh:'token 已烧\n1,048,576++\n僚机 ×2 在岗', en:'Tokens burned\n1,048,576++\nWingmen ×2 on duty' } },
 ];
 const deck = document.getElementById('deck');
-const pcards = CARDS.map(([key, name, no, back], i) => {
+const pcards = CARDS.map(({ key, name, no, back }, i) => {
   const el = document.createElement('div');
   el.className = 'pcard';
+  el.dataset.cardKey = key;
+  el.dataset.flipped = 'false';
+  el.dataset.baseZ = String(i);
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-pressed', 'false');
   const inner = document.createElement('div');
   inner.className = 'pinner';
   const front = document.createElement('div');
@@ -1518,8 +1557,8 @@ const pcards = CARDS.map(([key, name, no, back], i) => {
   bhex.className = 'bhex';
   const btxt = document.createElement('span');
   btxt.className = 'btxt';
-  if (key === 'divine'){ bhex.textContent = '☰'; btxt.textContent = '点我起一卦'; }
-  else { bhex.style.display = 'none'; btxt.textContent = back; }
+  if (key === 'divine'){ bhex.textContent = '☰'; btxt.textContent = DIVINE_PROMPT[LANG]; }
+  else { bhex.style.display = 'none'; btxt.textContent = back[LANG]; }
   backFace.append(bhex, btxt);
   inner.append(front, backFace);
   el.appendChild(inner);
@@ -1528,32 +1567,74 @@ const pcards = CARDS.map(([key, name, no, back], i) => {
   el.addEventListener('mouseenter', () => gsap.to(el, { y:'-=14', duration:.25, ease:'power2.out' }));
   el.addEventListener('mouseleave', () => gsap.to(el, { y:'+=14', duration:.35, ease:'power2.out' }));
   let flipped = false;
-  el.addEventListener('click', () => {
+  const toggleCard = () => {
     flipped = !flipped;
+    el.dataset.flipped = String(flipped);
+    el.setAttribute('aria-pressed', String(flipped));
     if (key === 'divine' && flipped){
-      bhex.textContent = HEXAGRAMS[Math.floor(Math.random() * HEXAGRAMS.length)];
-      btxt.textContent = OMENS[Math.floor(Math.random() * OMENS.length)];
+      const hexIndex = Math.floor(Math.random() * HEXAGRAMS.zh.length);
+      const omenIndex = Math.floor(Math.random() * OMENS.zh.length);
+      el.dataset.hexIndex = String(hexIndex);
+      el.dataset.omenIndex = String(omenIndex);
+      bhex.textContent = HEXAGRAMS[LANG][hexIndex];
+      btxt.textContent = OMENS[LANG][omenIndex];
       STATS.hex = bhex.textContent + ' · ' + btxt.textContent;
     }
     STATS.flips++;
     gsap.to(inner, { rotationY: flipped ? 180 : 0, duration:.55, ease:'power3.inOut' });
-  });
+  };
+  el.addEventListener('click', toggleCard);
+  bindKeyboardActivation(el, toggleCard);
   return el;
 });
+function syncCardLanguage(){
+  CARDS.forEach(card => {
+    const el = document.querySelector(`[data-card-key="${card.key}"]`);
+    if (!el) return;
+    const bhex = el.querySelector('.bhex');
+    const btxt = el.querySelector('.btxt');
+    if (card.key !== 'divine'){
+      btxt.textContent = card.back[LANG];
+      return;
+    }
+    const hexIndex = Number(el.dataset.hexIndex);
+    const omenIndex = Number(el.dataset.omenIndex);
+    if (el.dataset.flipped === 'true' && Number.isInteger(hexIndex) && Number.isInteger(omenIndex)){
+      bhex.textContent = HEXAGRAMS[LANG][hexIndex];
+      btxt.textContent = OMENS[LANG][omenIndex];
+      STATS.hex = bhex.textContent + ' · ' + btxt.textContent;
+    } else {
+      bhex.textContent = '☰';
+      btxt.textContent = DIVINE_PROMPT[LANG];
+    }
+  });
+}
 let deckOpen = false;
-deck.addEventListener('mouseenter', () => {
-  if (deckOpen) return; deckOpen = true;
+function setDeckOpen(open){
+  if (deckOpen === open) return;
+  deckOpen = open;
   pcards.forEach((el, i) => gsap.to(el, {
-    x: (i - 2.5) * 108, rotate: (i - 2.5) * 3.2, y: Math.abs(i - 2.5) * 9,
-    duration:.55, ease:'power3.out',
+    x: (i - 2.5) * (open ? 108 : 13),
+    rotate: (i - 2.5) * (open ? 3.2 : 4),
+    y: Math.abs(i - 2.5) * (open ? 9 : 4),
+    duration:.55, ease:open ? 'power3.out' : 'power3.inOut',
   }));
-});
+}
+deck.addEventListener('mouseenter', () => setDeckOpen(true));
 deck.addEventListener('mouseleave', () => {
-  deckOpen = false;
-  pcards.forEach((el, i) => gsap.to(el, {
-    x: (i - 2.5) * 13, rotate: (i - 2.5) * 4, y: Math.abs(i - 2.5) * 4,
-    duration:.55, ease:'power3.inOut',
-  }));
+  if (deck.contains(document.activeElement)) return;
+  setDeckOpen(false);
+});
+deck.addEventListener('focusin', event => {
+  const focusedCard = event.target.closest('.pcard');
+  if (!focusedCard) return;
+  setDeckOpen(true);
+  focusedCard.style.zIndex = String(CARDS.length + 1);
+});
+deck.addEventListener('focusout', event => {
+  const focusedCard = event.target.closest('.pcard');
+  if (focusedCard) focusedCard.style.zIndex = focusedCard.dataset.baseZ;
+  if (!deck.contains(event.relatedTarget)) setDeckOpen(false);
 });
 
 /* ============ THE FIFTH PEAK (iso snow mountain, flag quest) ============ */
@@ -2135,10 +2216,12 @@ const DRAFTS = {
   },
 };
 document.querySelectorAll('#lookList li').forEach(li => {
-  li.addEventListener('click', () => {
+  const openDraft = () => {
     const [sub, body] = DRAFTS[LANG][li.dataset.draft];
     location.href = `mailto:gaoao2300@gmail.com?subject=${encodeURIComponent(sub)}&body=${body}`;
-  });
+  };
+  li.addEventListener('click', openDraft);
+  bindKeyboardActivation(li, openDraft);
 });
 
 /* ============ /EXPORT: session receipt ============ */

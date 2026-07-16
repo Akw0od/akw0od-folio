@@ -19,6 +19,14 @@ python3 -m http.server 4174
 npx vercel deploy --prod --yes   # project: akw0od-folio (team akw0ods-projects)
 ```
 
+## Verify
+
+```bash
+node tests/portfolio-contract.mjs
+```
+
+The contract checks cover current project links, sharing metadata, semantic controls, and bilingual dynamic card copy. Run the local browser smoke pass described in `AGENTS.md` before deploying.
+
 ## Stack
 
 | Layer | Choice |

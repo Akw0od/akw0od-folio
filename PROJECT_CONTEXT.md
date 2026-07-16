@@ -27,7 +27,7 @@ Blue full-width bands divide the page: `< HELLO />` → `< WORKS />` → `< HOW 
 
 **Act 2 · WORKS**
 - **CRT TV preview**: 4 channels, remote control (CH1-4 + power), channel-zap white-noise burst (canvas), green phosphor channel badge, CRT power-off line collapse, scanlines + vignette. Click screen → opens project URL; channels without a public URL show "SIGNAL LOST".
-- Channels: 1 JOB MASTER (github.com/Akw0od/job-master — repo screenshot; no deployed site), 2 TMIND AI (no public URL), 3 TAOISTFATE (taoistfate.com, EN screenshot), 4 HUSKY PATHS (huskypaths.com, EN screenshot). Hovering the project list also zaps channels.
+- Channels: 1 JOB MASTER (github.com/Akw0od/job-master — repo screenshot; no deployed site), 2 TMIND AI (tmind-web.vercel.app), 3 TAOISTFATE (taoistfate.com, EN screenshot), 4 HUSKY PATHS (huskypaths.com, EN screenshot). Hovering the project list also zaps channels.
 
 **Act 3 · HOW I SHIP**
 - 4-step pipeline card (idea → pair with Claude Code → ship → next) with animated arrows.
@@ -45,13 +45,13 @@ Blue full-width bands divide the page: `< HELLO />` → `< WORKS />` → `< HOW 
 - Mail row, footer (socials, "All Lefts Unreserved", 完了。card).
 
 **Cross-cutting**
-- zh/EN i18n dictionary (`I18N`), persisted in `localStorage('folio-lang')`.
+- zh/EN i18n dictionary (`I18N`), persisted in `localStorage('folio-lang')`; dynamic card/hexagram copy follows the active language.
 - Loader animation; scroll-reveal for all cells; SEO meta + OG tags; compressed JPEG assets with `loading="lazy"`.
+- Native links/buttons for primary navigation and social actions; TV, cards, and drafted-mail rows support keyboard activation.
 
 ### PARTIAL
 - **Mobile**: layout collapses to single column and works, but the shooter (mouse-steered) and boss dodging are effectively unplayable on touch; TV/remote stack vertically but are untested on real devices.
 - **LinkedIn links**: wired, but to `linkedin.com/feed/` (owner's own feed) — needs the owner's `linkedin.com/in/<id>` profile URL.
-- **OG image**: `og:image` is a relative path (`assets/avatar.jpg`); some scrapers require an absolute URL.
 
 ### PLANNED (discussed, not built)
 - Beat-the-boss unlocks a 7th pixel card (collection/game cross-link).
@@ -65,7 +65,6 @@ Blue full-width bands divide the page: `< HELLO />` → `< WORKS />` → `< HOW 
 - DateDrop as CH1; RizzLab mobile card; small avatar sticker badge; browser-frame works preview (pre-TV); persona "林小满" branding (site now uses owner's real identity).
 
 ### UNCERTAIN
-- Whether TMind has a public marketing URL to link (CH2 currently `null` → SIGNAL LOST is intentional).
 - Job Master product status (repo is an Agent Skill workspace, updated 2026-07-13; a separate auth/payments design discussion exists — none of it is in this repo).
 
 ## Related but separate projects (NOT in this repo)
